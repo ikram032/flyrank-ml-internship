@@ -1,0 +1,33 @@
+{
+  "lane": "Lane 2 \u2014 Content Refresh / Review Priority Scoring",
+  "signals": [
+    "days_since_last_update",
+    "search_volume"
+  ],
+  "dataset": "anonymized starter snapshot",
+  "rows_loaded": 30000,
+  "columns_loaded": 44,
+  "eligible_rows": 4893,
+  "eligible_client_groups": 18,
+  "train_rows": 3341,
+  "test_rows": 1552,
+  "train_clients": 14,
+  "test_clients": 4,
+  "test_base_rate": 0.7615979381443299,
+  "seed": 42,
+  "test_fraction": 0.2,
+  "validation": "GroupShuffleSplit by client_id",
+  "target": "trend_direction == 'down' (retrospective proxy)",
+  "metrics": {
+    "Week-4 rule baseline": {
+      "Precision@20": 0.6,
+      "Precision@50": 0.78,
+      "Average Precision": 0.7552960931106392
+    },
+    "Logistic Regression": {
+      "Precision@20": 0.6,
+      "Precision@50": 0.8,
+      "Average Precision": 0.7546457088275259
+    }
+  }
+}
