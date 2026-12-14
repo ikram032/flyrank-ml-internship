@@ -13,6 +13,7 @@ The biggest limitation is the target: the “down” label is a retrospective sn
 My next step would be to evaluate the workflow with approved longitudinal data and measure what happens after real editorial interventions.
 
 Project and research paper: https://ikram032.github.io/flyrank-ml-internship/  
-Code and notebook: https://github.com/ikram032/flyrank-ml-internship
+Code and notebook: https://github.com/ikram032/flyrank-ml-internship  
+Personal portfolio: https://ikram-portfolio-silk.vercel.app/
 
 #MachineLearning #AppliedAI #SEO #ContentStrategy #LearningInPublic
