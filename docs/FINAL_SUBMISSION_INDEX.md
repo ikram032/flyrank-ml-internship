@@ -13,7 +13,7 @@ This is the hand-off page for reviewers. It links the available public artifacts
 | Main public repository | https://github.com/ikram032/flyrank-ml-internship |
 | Project README | [README.md](../README.md) |
 | Research paper / project site | https://ikram032.github.io/flyrank-ml-internship/ |
-| Personal portfolio | https://ikramhossain.netlify.app/ |
+| Personal portfolio | https://ikram-portfolio-silk.vercel.app/ |
 | Capstone notebook (executed) | [capstone.ipynb](../capstone.ipynb) |
 
 ## FL-09 — Documentation and demo
@@ -30,7 +30,7 @@ This is the hand-off page for reviewers. It links the available public artifacts
 | Final package index | This page |
 | 500–800 word retrospective | [RETROSPECTIVE.md](RETROSPECTIVE.md) |
 | Hours log | **PORTAL ACTION REQUIRED:** complete the official FlyRank portal log using actual work dates, durations, and evidence. Do not estimate or backfill invented hours. |
-| Personal website | https://ikramhossain.netlify.app/ |
+| Personal website | https://ikram-portfolio-silk.vercel.app/ |
 | Research paper site | https://ikram032.github.io/flyrank-ml-internship/ |
 | Build-in-public post draft | [BUILD_IN_PUBLIC_POST.md](BUILD_IN_PUBLIC_POST.md) |
 | Actual published post URL | **PENDING:** publish the post and replace this line with its URL. |
