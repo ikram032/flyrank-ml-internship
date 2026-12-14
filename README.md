@@ -5,7 +5,8 @@
 Author: **Md. Ikram Hossain** · CSE, Presidency University  
 Track: FlyRank ML Internship · Lane 2 — Content Refresh / Review Priority Scoring  
 Repository: https://github.com/ikram032/flyrank-ml-internship  
-Research paper: https://ikram032.github.io/flyrank-ml-internship/
+Research paper: https://ikram032.github.io/flyrank-ml-internship/  
+Personal portfolio: https://ikram-portfolio-silk.vercel.app/
 
 ## What it does
 This project investigates whether two signals—`days_since_last_update` and `search_volume`—can help rank eligible content items for human review. It is intended for content strategists, SEO analysts, and editors who need a transparent first-pass review queue. It does not automatically rewrite content, guarantee ranking recovery, or predict Google's ranking algorithm.
