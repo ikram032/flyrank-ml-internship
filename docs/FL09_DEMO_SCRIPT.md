@@ -12,7 +12,7 @@
 ## Narration and screen actions
 
 ### 0:00–0:35 — Introduce the real problem
-**Show:** GitHub repository, then notebook title and Lane 2 heading.
+**Show:** personal portfolio at https://ikram-portfolio-silk.vercel.app/, then GitHub repository, notebook title, and Lane 2 heading.
 
 **Say:** “Hello, I’m Md. Ikram Hossain, a CSE student at Presidency University. This is my FlyRank ML capstone: Content Refresh Prioritization. The practical problem is that editors have more content pages than they can review at once. I’m testing whether staleness and estimated search demand can help rank eligible pages for human review. This is a decision-support queue, not an automatic content editor.”
 
@@ -39,7 +39,7 @@
 ### 3:40–4:15 — Limitation and close
 **Show:** limitations section in the notebook or README.
 
-**Say:** “The most important limitation is that down is a retrospective snapshot proxy, not a future outcome. This study cannot prove that refreshing a page will cause traffic to recover. It also uses only two signals and only four held-out client groups. My next step would be to validate on approved longitudinal data and measure outcomes after real editorial changes. Thank you.”
+**Say:** “The most important limitation is that down is a retrospective snapshot proxy, not a future outcome. This study cannot prove that refreshing a page will cause traffic to recover. It also uses only two signals and only four held-out client groups. My next step would be to validate on approved longitudinal data and measure outcomes after real editorial changes. My portfolio is available at ikram-portfolio-silk.vercel.app, and the code and research paper are linked from my final submission index. Thank you.”
 
 ## Recording checklist
 - [ ] 3–5 minutes, with clear narration.
