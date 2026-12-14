@@ -1,0 +1,32 @@
+{
+  "assignment": "ML-10 Content Action Playbook",
+  "lane": "Lane 2 — Content Refresh / Review Priority Scoring",
+  "signals": [
+    "days_since_last_update",
+    "search_volume"
+  ],
+  "source_file": "data/raw/content_refresh_anonymized.csv",
+  "source_rows": 30000,
+  "source_columns": 44,
+  "unique_content_ids": 30000,
+  "queue_rows": 4893,
+  "overall_decline_proxy_rate": 0.5420666666666667,
+  "eligible_queue_decline_proxy_rate": 0.5726548129981607,
+  "top20_decline_proxy_rate": 0.45,
+  "staleness_groups": {
+    "under_90_days": {
+      "rows": 20655,
+      "decline_proxy_rate": 0.5120309852335996
+    },
+    "at_least_90_days": {
+      "rows": 9345,
+      "decline_proxy_rate": 0.6084537185660781
+    }
+  },
+  "eligible_rule": "days_since_last_update >= 90 and search_volume > 0",
+  "score": "log1p(days_since_last_update) * log1p(search_volume)",
+  "target_proxy": "trend_direction == 'down' (evaluation only; never a feature)",
+  "causal_claim": false,
+  "interpretation": "In this snapshot, the 90+ day group has a higher decline-proxy rate than the under-90-day group. This is descriptive association, not evidence that age causes decline or that refreshing causes recovery. The top-20 rate (45.0%) is below the overall base rate (54.2%), so this ranking does not demonstrate predictive lift.",
+  "execution_note": "Metrics computed directly from the repository CSV. Run the ML-10 notebook top-to-bottom in Colab to generate its own exports and saved cell outputs."
+}
