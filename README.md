@@ -1,147 +1,117 @@
-# FlyRank ML Internship — Starter Repo
+# Content Refresh Prioritization — FlyRank ML Capstone
 
-**Applied Search Intelligence: Google Search Ranking & Discoverability**
+**A reproducible, human-in-the-loop ML study for prioritizing content pages for editorial review.**
 
-This is the starting point for the FlyRank ML Internship. You **clone it into your own public
-repo** (one click — *Use this template*), build everything there, and submit that repo URL on
-each assignment in your portal — it's your workspace, your submission, and your portfolio all
-at once. The rhythm is simple: do the work, commit it, submit on the card. Done.
+Author: **Md. Ikram Hossain** · CSE, Presidency University  
+Track: FlyRank ML Internship · Lane 2 — Content Refresh / Review Priority Scoring  
+Repository: https://github.com/ikram032/flyrank-ml-internship  
+Research paper: https://ikram032.github.io/flyrank-ml-internship/
 
-Everything here runs on a small **anonymized** slice of real FlyRank search data. No credentials,
-no private client data, no setup headaches.
+## What it does
+This project investigates whether two signals—`days_since_last_update` and `search_volume`—can help rank eligible content items for human review. It is intended for content strategists, SEO analysts, and editors who need a transparent first-pass review queue. It does not automatically rewrite content, guarantee ranking recovery, or predict Google's ranking algorithm.
 
-> **New here?** Two reads: **[SETUP.md](SETUP.md)** (GitHub, Colab, and data access — ten
-> minutes, with every silent pitfall flagged), then **[GUIDE.md](GUIDE.md)** (every file
-> explained, what to edit vs. leave alone, and where your own work goes — five minutes).
+Items enter the review population when they are at least 90 days since their last update and have positive estimated search volume. The source is `data/raw/content_refresh_anonymized.csv` (30,000 rows × 44 columns; 32 pseudonymized client groups). Eligibility produced 4,893 rows across 18 client groups. IDs are used only for internal checks and grouped splitting, never as model features or public identifiers.
 
----
+## Reproduce the work
 
-## Quickstart — first win in 2 minutes
+### Google Colab
+1. Open [the executed capstone notebook](https://colab.research.google.com/github/ikram032/flyrank-ml-internship/blob/main/capstone.ipynb).
+2. Connect to a Python runtime.
+3. Choose **Runtime → Run all** and review each output.
 
-The fastest path is Google Colab (one click, zero install). Open Notebook 1 and run all cells:
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/notebooks/01_first_look_and_discovery.ipynb?flush_cache=true)
- **Week 1 — Run it, then discover a real truth yourself**
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/notebooks/02_your_first_readable_model.ipynb?flush_cache=true)
- **Week 2 — The model is just a rule you can read**
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/notebooks/03_working_with_the_full_release.ipynb?flush_cache=true)
- **Weeks 3+ — The full release (~79M rows) via DuckDB, no download needed** — hosted at
- [`FlyRank/internship-warehouse`](https://huggingface.co/datasets/FlyRank/internship-warehouse) (gated: request access + accept the data-use terms, approval is instant)
-
----
-
-## Your assignment notebooks — open, fill, save, done
-
-Every assignment is one pre-named skeleton notebook in `work/notebooks/`. Click its badge,
-fill the sections in order, then **File → Save a copy in GitHub → OK** — the dialog is
-already pre-filled with your repo and the right path.
-
-> **The badges know whose repo they're in.** About 30 seconds after you create your copy, an
-> automatic commit ("Point Colab badges at this copy") rewires every badge in it to open
-> **your** notebooks — with your saved work — instead of the shared read-only ones. Reading
-> this on the shared starter page? The badges below open blank previews; make your copy
-> first ([SETUP.md](SETUP.md), Moment 1).
-
-| Week | Card | Notebook | Open |
-|---|---|---|---|
-| 1 | ML-02 | `w01_research_question` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w01_research_question.ipynb?flush_cache=true) |
-| 2 | ML-03 | `w02_ml_task_framing` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w02_ml_task_framing.ipynb?flush_cache=true) |
-| 3 | ML-04 | `w03_data_contract` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w03_data_contract.ipynb?flush_cache=true) |
-| 3 | ML-05 | `w03_feature_leakage_check` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w03_feature_leakage_check.ipynb?flush_cache=true) |
-| 4 | ML-06 | `w04_signal_audit` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w04_signal_audit.ipynb?flush_cache=true) |
-| 4 | ML-07 | `w04_baseline_score` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w04_baseline_score.ipynb?flush_cache=true) |
-| 5 | ML-08 | `w05_model` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w05_model.ipynb?flush_cache=true) |
-| 6 | ML-09 | `w06_validation_audit` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w06_validation_audit.ipynb?flush_cache=true) |
-| 7 | ML-10 | `w07_action_playbook` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/w07_action_playbook.ipynb?flush_cache=true) |
-| 8 | ML-11 | `capstone` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ikram032/flyrank-ml-internship./blob/main/work/notebooks/capstone.ipynb?flush_cache=true) |
-
-Badges not opening *your* copy? Colab's built-in opener always works: **File → Open notebook
-→ GitHub tab** → paste `github.com/you/your-repo` → pick the notebook.
-
-### Prefer local?
+### Local setup
+Requirements: Git, Python 3.10+, and internet access for package installation.
 
 ```bash
-git clone <this-repo-url>
-cd flyrank-ml-internship-starter
-pip install -r requirements.txt          # or: uv pip install -r requirements.txt
-python scripts/run_all.py
+git clone https://github.com/ikram032/flyrank-ml-internship.git
+cd flyrank-ml-internship
+python -m venv .venv
+# Linux/macOS:
+source .venv/bin/activate
+# Windows PowerShell:
+# .venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+pip install jupyter
+jupyter notebook capstone.ipynb
 ```
 
-That runs the whole pipeline on the bundled sample and writes results to `outputs/`.
+Run all cells from top to bottom. The notebook reads the repository CSV at `data/raw/content_refresh_anonymized.csv`. It uses seed 42 and a client-grouped 80/20 holdout. Package versions can affect small numerical differences; report values generated by your own run.
 
----
+## Method and architecture
 
-## What you get
-
-| Path | What it is |
-|---|---|
-| `notebooks/` | Week 1–2 **first-win notebooks** (Colab-ready). Start here. |
-| `scripts/01–05` + `run_all.py` | The runnable reference pipeline: prepare → baseline → train → evaluate → PDF. |
-| `data/raw/content_refresh_anonymized.csv` | The anonymized starter dataset (~30k pages). |
-| `outputs/` | Example outputs so you can see the **target shape** (`model_report.md`, `refresh_queue_sample.csv`, `charts/`). |
-| `work/` | **Your space.** Lane experiments and your capstone live here — see `work/README.md`. |
-| `docs/` | The core docs + the data dictionary (see below). |
-
-### Read these (in `docs/`)
-
-1. **`ml-core-foundation-framework.md`** — the first-principles map of ML as a whole system. The backbone of the live sessions.
-2. **`ml-intern-dataset-and-lane-guide.md`** — how to use the data safely, the capstone workflow, and the analysis "lanes" you can pick from.
-3. **`intern-free-tooling-guide.md`** — the zero-budget tool stack (Python, Colab, free AI assistants). You never need to pay for anything.
-4. **`data-dictionary.md`** — all 44 columns: meaning, scale, and gotchas. Keep it open while you work.
-
----
-
-## The pipeline (what `run_all.py` does)
+Workflow: anonymized CSV → eligibility filter → two-feature transformation → leakage checks → client-grouped split → baseline and Logistic Regression → ranking evaluation → error/importance review → anonymized recommendations and charts.
 
 ```text
-01_prepare_features.py   clean + build the feature vector, define the label
-02_baseline_score.py     a transparent hand-rule "fix this first" score
-03_train_model.py        logistic regression, decision tree, random forest (client-holdout split)
-04_evaluate_and_export.py  ranked queue + charts + Markdown report
-05_build_pdf_report.py   a shareable PDF summary
+content_refresh_anonymized.csv
+          |
+          v
+Eligibility: staleness >= 90 days AND search_volume > 0
+          |
+          v
+Features: log1p(staleness), log1p(search_volume)
+          |
+          +-------------------------------+
+          |                               |
+          v                               v
+Week-4 rule baseline              StandardScaler + Logistic
+log_staleness *                   Regression (class-balanced)
+log_search_volume                         |
+          |                               |
+          +---------------+---------------+
+                          v
+             Same client-held-out test set
+                          |
+                          v
+      Precision@20 / Precision@50 / Average Precision
+                          |
+                          v
+      Error review + permutation importance + Top-10
+                          |
+                          v
+             Human editorial review (not auto-edit)
 ```
 
-On the bundled sample, the learned model clearly beats the hand-written rule at picking the right
-pages to review first (**Precision@50 ≈ 0.24 → 0.74**; the model number can land 0.68–0.74
-depending on library versions — the ~3x lift is the point). The notebooks compute these numbers
-live, so they always reflect the current data and environment.
+The target is the retrospective snapshot proxy `trend_direction == "down"`. `trend_direction` and `trend_pct` are excluded from model features because they define or describe the target. Validation uses `GroupShuffleSplit` by `client_id` (20% test, seed 42), so clients do not overlap between train and test.
 
-**Teaching point:** the model is the capstone, but the *workflow* is the lesson —
-`problem framing → data cleaning → baseline → first model → evaluation → explainable recommendation`.
+## V2 evaluation results
 
----
+Both methods were evaluated on the same held-out set.
 
-## Data safety (read `DATA_USE.md`)
+| Method | Precision@20 | Precision@50 | Average Precision |
+|---|---:|---:|---:|
+| Week-4 rule baseline | 0.600 | 0.780 | 0.7553 |
+| Logistic Regression | 0.600 | 0.800 | 0.7546 |
 
-- Only the small **anonymized** CSV ships here — no client names, domains, URLs, titles, or keywords.
-- **Never** add raw private client data to this repo or your fork. Need more data? Request an approved
-  release from your mentor — never export it yourself.
-- Don't paste client data into third-party AI tools.
-- Frame every result as **observed / measured / directional / decision-support** — never
-  "I predicted Google's algorithm."
+Held-out base rate: **0.7616** (1,182 positive proxy labels among 1,552 test rows). Logistic Regression tied the baseline at Precision@20, improved Precision@50 by 0.02, and was marginally lower on Average Precision by 0.0007. This is a mixed result—not evidence that the learned model is broadly superior. The simple baseline remains competitive.
 
-The `.gitignore` blocks datasets by default, and CI fails any commit that includes a dataset.
+Leakage audit: **PASS**. Train: 3,341 rows / 14 clients. Test: 1,552 rows / 4 clients. Client overlap: 0; content-item overlap: 0.
 
----
+At the diagnostic 0.50 threshold, the notebook recorded 117 false positives and 834 false negatives. Held-out permutation importance showed mean Average Precision drops of -0.0004 for log staleness and -0.0096 for log search volume. These negative values do not provide positive evidence of predictive contribution in this particular test split.
 
-## Assignments & schedule
+## Limitations and responsible interpretation
 
-Weekly assignments, live events, and the capstone live on **your portal board** (your
-enrollment email has your access link). This repo is the shared technical foundation they all
-build on — and the `skills/` folder here is the instruction library for your AI assistant
-(start at [skills/README.md](skills/README.md)).
+1. **Retrospective proxy label:** `trend_direction == "down"` is a snapshot label, not a verified future-window outcome.
+2. **No causal estimate:** there is no credible untreated counterfactual, so the study cannot estimate the impact of refreshing a page.
+3. **Grouped, not chronological, validation:** client holdout reduces client leakage but does not establish future-time generalization.
+4. **Only two signals:** staleness and estimated search volume omit intent, content quality, SERP changes, seasonality, technical issues, competition, and business context.
+5. **Mixed/weak incremental result:** the model does not consistently beat the baseline; permutation results do not show positive feature contribution in this split.
+6. **Small eligible group count:** only 18 client groups met eligibility, with four in the test set. Results may be sensitive to the held-out clients.
+7. **Human review required:** scores are prioritization cues, not instructions to edit or guarantees of recovery.
 
-**First time with GitHub?** You need exactly four things (full walkthrough: [SETUP.md](SETUP.md)):
-1. A free account at github.com.
-2. Your own copy of this repo: **Use this template → Create a new repository** → public.
-   (One click — brings the notebooks, `work/`, and the CI leak-guard with it.)
-3. In Colab: *File → Save a copy in GitHub* — opened from your copy's badges, the dialog is
-   already pre-filled with your repo and path, so it's just OK (Colab handles auth).
-4. That's your submission repo — share its **github.com/you/your-repo** URL with Assignment 1
-   (never a colab.research.google.com or drive.google.com link).
+## Usage example
+After running all notebook cells, inspect the anonymized Top-10 recommendations generated from the held-out set. Use scores and reason codes to select candidates for editorial review, then verify each candidate against the actual page, search intent, content quality, and business context in an authorized system. Do not attempt to identify a page from its anonymized label.
 
----
+## AI transparency
+I used **ChatGPT and Claude as AI-assisted learning and development partners** to help structure explanations, review notebook logic, draft documentation, and improve communication. I checked the project scope, selected signals, leakage rules, validation design, code outputs, metrics, and final claims against the notebook and repository. The analysis, interpretation, and final decisions remain my responsibility.
 
-*Track leads: Mirza Ašćerić (ML) · Hole (data engineering). Code under MIT (see `LICENSE`); data under `DATA_USE.md`.*
+## Main project files
+- [Executed capstone notebook](capstone.ipynb)
+- [Assignment notebooks](work/notebooks/)
+- [Content action playbook](work/notebooks/w07_action_playbook.ipynb)
+- [Research paper site](https://ikram032.github.io/flyrank-ml-internship/)
+- [Final submission index](docs/FINAL_SUBMISSION_INDEX.md)
+- [FL-09 demo narration](docs/FL09_DEMO_SCRIPT.md)
+- [FL-10 retrospective](docs/RETROSPECTIVE.md)
+
+Read [DATA_USE.md](DATA_USE.md) and [the data dictionary](docs/data-dictionary.md) before modifying the data. Code is under the repository MIT license; dataset use is governed by DATA_USE.md. Never add raw or private client data to this public repository.
