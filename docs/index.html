@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reproducible, public-safe ML capstone on content refresh review prioritization using staleness and estimated search demand.">
+<meta name="theme-color" content="#f8fafc">
+<title>Can Two Signals Prioritize Content Review? — Md. Ikram Hossain</title>
+<style>
+:root{--bg:#f8fafc;--paper:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--blue:#2563eb;--blue2:#dbeafe;--soft:#f1f5f9;--green:#166534;--amber:#92400e;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.topin{max-width:var(--max);margin:auto;padding:12px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{font:600 12px/1.3 ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em;text-transform:uppercase}.top a{font-size:13px;text-decoration:none}
+.shell{max-width:var(--max);margin:0 auto;padding:44px 24px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:54px}
+aside{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;padding:18px 0}
+.toc-title,.eyebrow,.kicker{font:600 11px/1.4 ui-monospace,SFMono-Regular,monospace;text-transform:uppercase;letter-spacing:.12em;color:#64748b}
+.toc{list-style:none;padding:12px 0 0;margin:0}.toc li{margin:0}.toc a{display:block;padding:6px 10px;border-left:2px solid transparent;color:#475569;font-size:13px;text-decoration:none}.toc a:hover{border-color:var(--blue);color:var(--ink);background:#eff6ff}
+main{min-width:0}.hero{padding:12px 0 32px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--blue)}h1{font-size:clamp(36px,5vw,58px);line-height:1.07;letter-spacing:-.045em;margin:18px 0 18px;max-width:850px} .dek{font-size:19px;line-height:1.55;color:#334155;max-width:780px}.byline{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:13px;margin-top:22px}.byline span:before{content:"";display:inline-block;width:5px;height:5px;background:#94a3b8;border-radius:50%;margin:0 9px 2px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 8px}.metric{background:var(--paper);border:1px solid var(--line);padding:15px;border-radius:12px}.metric b{display:block;font-size:25px;letter-spacing:-.04em;line-height:1.2}.metric span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.abstract{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);padding:22px 24px;border-radius:10px;margin:28px 0}.abstract h2{margin:0 0 8px;font-size:16px}.abstract p{margin:0;color:#334155}
+section{padding:34px 0;border-bottom:1px solid var(--line)}h2{font-size:25px;line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}h3{font-size:17px;margin:24px 0 8px}p{margin:0 0 14px;color:#334155}ul,ol{padding-left:22px;color:#334155}li{margin:5px 0}code{font: .9em ui-monospace,SFMono-Regular,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;color:#1e293b}
+.callout{padding:15px 18px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;margin:18px 0;color:#1e3a8a}.warning{padding:15px 18px;border:1px solid #fde68a;background:#fffbeb;border-radius:10px;margin:18px 0;color:#78350f}
+table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:14px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;background:#f1f5f9}td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,monospace}
+figure{margin:22px 0 28px;background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px}figure img{display:block;width:100%;height:auto;border-radius:6px}figcaption{font-size:13px;color:var(--muted);padding:10px 4px 2px}
+.small{font-size:13px;color:#64748b}.pill{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:99px;padding:3px 9px;font:600 11px ui-monospace,SFMono-Regular,monospace;margin:0 5px 5px 0}
+.rank{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.rank:last-child{border:0}.rankno{font:700 18px ui-monospace,SFMono-Regular,monospace;color:var(--blue)}.rank h3{margin:0 0 5px}.rank p{margin:0;font-size:14px}
+footer{padding:30px 0 10px;color:var(--muted);font-size:14px}footer strong{color:var(--ink)}
+@media(max-width:850px){.shell{grid-template-columns:1fr;gap:10px;padding-top:24px}aside{position:relative;top:auto;max-height:none;padding:0 0 12px;border-bottom:1px solid var(--line)}.toc{display:flex;flex-wrap:wrap;gap:3px 8px}.toc a{padding:4px 7px;border-left:0;border-bottom:2px solid transparent}.toc a:hover{border-bottom-color:var(--blue)}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.topin{padding:10px 16px}.shell{padding:22px 16px 54px}.dek{font-size:17px}.metric{padding:12px}.metric b{font-size:22px}table{font-size:12px}th,td{padding:8px 7px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="topin"><div class="brand">Applied Search Intelligence / Research Paper</div><a href="https://github.com/ikram032/flyrank-ml-internship">View source repository ↗</a></div></div>
+<div class="shell">
+<aside aria-label="Paper contents"><div class="toc-title">On this page</div><ol class="toc">
+<li><a href="#abstract">Abstract</a></li><li><a href="#introduction">01 · Introduction</a></li><li><a href="#data">02 · Data</a></li><li><a href="#method">03 · Methodology</a></li><li><a href="#results">04 · Results</a></li><li><a href="#limits">05 · Limitations</a></li><li><a href="#recommendations">06 · Recommendations</a></li><li><a href="#repro">07 · Reproducibility</a></li><li><a href="#design">Design references</a></li><li><a href="#acknowledgments">Acknowledgments</a></li>
+</ol></aside>
+<main>
+<header class="hero">
+<div class="eyebrow">Machine Learning Capstone · ML-11 · Lane 2</div>
+<h1>Can Two Signals Prioritize Content for Human Review?</h1>
+<p class="dek">A client-grouped evaluation of content staleness and estimated search demand for a public-safe content refresh review queue.</p>
+<div class="byline"><span>Md. Ikram Hossain</span><span>CSE · Presidency University</span><span>14 December 2026</span><span>Reproducible student research</span></div>
+<div class="metrics">
+<div class="metric"><b>30,000</b><span>anonymized snapshot rows</span></div>
+<div class="metric"><b>4,893</b><span>eligible content items</span></div>
+<div class="metric"><b>18</b><span>eligible client groups</span></div>
+<div class="metric"><b>0.762</b><span>held-out decline-proxy base rate</span></div>
+</div>
+</header>
+<div class="abstract" id="abstract"><h2>Abstract</h2>
+<p>This study asks whether content staleness and estimated search demand can help rank older content items for human review when their observed trend-direction proxy is declining. It analyzes a 30,000-row anonymized starter snapshot, restricting the review cohort to items at least 90 days since update with positive estimated search volume. A transparent Week-4 rule score is compared with a standardized Logistic Regression using a reproducible client-grouped 80/20 holdout and two log-transformed features. The model matches the rule baseline at Precision@20 (0.60), edges it at Precision@50 (0.80 vs 0.78), but has slightly lower Average Precision (0.7546 vs 0.7553), so it does not demonstrate a consistent ranking improvement. The resulting score and action queue are therefore presented as a human-review aid, not as a forecast of future decline or evidence that refreshing content causes recovery.</p></div>
+
+<section id="introduction"><div class="kicker">01 / Context</div><h2>Introduction / Problem statement</h2>
+<p>Content teams often have more aging pages than they can review in one planning cycle. A useful first step is not to automate editing, but to reduce the search space: identify pages that are old and still have measurable estimated search demand, then let an editor inspect whether the page remains relevant and accurate.</p>
+<p>This project studies one narrow decision: <strong>among content items at least 90 days since their last update and with positive estimated search volume, can two observable signals rank items whose snapshot trend label is “down”?</strong> The unit of analysis is one pseudonymized content item. The intended output is a ranked review shortlist with reason codes, not a publish-ready content change.</p>
+<div class="callout"><strong>Decision boundary:</strong> the queue can suggest what to inspect first. A human must validate query/page fit, business relevance, factual accuracy, seasonality, cannibalization, and whether an update is appropriate.</div>
+</section>
+
+<section id="data"><div class="kicker">02 / Provenance & safety</div><h2>Data</h2>
+<p><strong>Release used:</strong> the repository-bundled <em>anonymized starter snapshot</em> at <code>data/raw/content_refresh_anonymized.csv</code>. This project did not query or analyze the separate gated warehouse release. The file contains 30,000 rows and 44 columns, representing 30,000 unique content items across 32 pseudonymized client groups.</p>
+<table><thead><tr><th>Data element</th><th>What was used / known</th></tr></thead><tbody>
+<tr><td>Source table</td><td>One CSV snapshot: <code>content_refresh_anonymized.csv</code>; one row per content item.</td></tr>
+<tr><td>Observation window</td><td>Aggregated trailing 90-day metrics. The repository documentation does not provide a verified row-level calendar start/end date for this starter file; no exact dates are inferred.</td></tr>
+<tr><td>Full population</td><td>30,000 rows × 44 columns; 32 pseudonymized client groups.</td></tr>
+<tr><td>Eligible cohort</td><td>4,893 rows across 18 client groups: update age ≥90 days, positive search volume, and non-missing trend label.</td></tr>
+<tr><td>Not used</td><td>Raw client names, domains, URLs, page titles, private queries, or row-level private exports are not part of the public paper.</td></tr>
+</tbody></table>
+<p>Eligibility excludes content updated less than 90 days ago because it does not meet the selected staleness policy; zero or missing search-volume items are excluded from this active queue because positive demand is a selected condition. The 90-day cutoff is a project policy inherited from the earlier baseline work, not a universal SEO threshold.</p>
+<p>Pseudonymous <code>content_id</code> and <code>client_id</code> values are used only for uniqueness checks, grouping, and internal joins. They are never model features and are not shown in the paper. Product-decision fields and precomputed priority scores are excluded to avoid learning an existing decision rule.</p>
+<div class="warning"><strong>Scale clarification:</strong> the assignment brief describes a 79-million-row production release. This paper reports the 30,000-row starter snapshot actually used by the committed capstone and metrics artifacts; it does not claim to have processed 79 million rows.</div>
+</section>
+
+<section id="method"><div class="kicker">03 / Experimental design</div><h2>Methodology</h2>
+<h3>Target and assumptions</h3>
+<p>The target is 1 when <code>trend_direction == "down"</code> and 0 otherwise. This is a retrospective snapshot proxy derived from recent-versus-prior impressions, not a forward-looking outcome. The analysis assumes the supplied staleness and search-volume fields are usable observable signals for a review heuristic; estimated search volume is not equivalent to page visits, revenue, or confirmed query/page relevance.</p>
+<h3>Features and baseline</h3>
+<p>The two selected inputs are <code>log_staleness = log1p(days_since_last_update)</code> and <code>log_search_volume = log1p(search_volume)</code>. Log transforms reduce right-skew. The transparent baseline is the Week-4 score:</p>
+<p><code>baseline_score = log1p(days_since_last_update) × log1p(search_volume)</code></p>
+<p>The learned model is a standardized Logistic Regression (<code>max_iter=2000</code>, <code>class_weight="balanced"</code>, seed 42). Its estimated probability is used as a ranking score.</p>
+<h3>Validation design and leakage checks</h3>
+<p>A single <code>GroupShuffleSplit</code> with a 20% test fraction and random seed 42 holds out entire client groups. The split contains 3,341 training rows from 14 clients and 1,552 test rows from 4 previously unseen clients. Both the Week-4 baseline score and Logistic Regression are evaluated on the exact same held-out rows. This is client-grouped validation, not a time-forward split.</p>
+<ul><li><code>trend_direction</code> defines the target and <code>trend_pct</code> describes the same trend calculation; both are forbidden as features.</li><li><code>content_id</code> and <code>client_id</code> are grouping/identity fields only.</li><li>Precomputed action scores, labels, and product-decision fields are excluded from the feature allow-list.</li><li>Assertions verify disjoint train/test client groups, disjoint content IDs, and exact target derivation.</li></ul>
+<p class="small">Validation caveat: only four eligible client groups are held out, so the estimate is sensitive to the composition of those groups. Week 4 did not save a holdout; this paper uses a new shared split and does not imply the original baseline notebook had one.</p>
+</section>
+
+<section id="results"><div class="kicker">04 / Evidence</div><h2>Results</h2>
+<p>The held-out set contains 1,552 items, of which 1,182 (76.16%) have the observed “down” proxy label. That high base rate is essential context: precision values must be interpreted against it.</p>
+<table><thead><tr><th>Method</th><th>Precision@20</th><th>Precision@50</th><th>Average Precision</th></tr></thead><tbody>
+<tr><td>Week-4 rule baseline</td><td class="num">0.600</td><td class="num">0.780</td><td class="num">0.7553</td></tr>
+<tr><td>Logistic Regression</td><td class="num">0.600</td><td class="num">0.800</td><td class="num">0.7546</td></tr>
+</tbody></table>
+<figure><img src="../work/outputs/capstone_metric_comparison.png" alt="Bar chart comparing precision at 20, precision at 50, and average precision for the rule baseline and Logistic Regression." loading="lazy"><figcaption><strong>Figure 1.</strong> Model-versus-baseline metrics on the same client-grouped test set. The learned model is only marginally higher at Precision@50 and is slightly lower in Average Precision.</figcaption></figure>
+<p>The two approaches tie at Precision@20. Logistic Regression is 0.02 higher at Precision@50, while its Average Precision is 0.00065 lower. The model therefore does not consistently outperform the transparent rule. Precision@20 (0.60) is also below the test base rate (0.762), which cautions against treating the top-ranked 20 as a reliable decline-detection shortlist.</p>
+<figure><img src="../work/outputs/capstone_permutation_importance.png" alt="Held-out permutation importance chart for log staleness and log search volume." loading="lazy"><figcaption><strong>Figure 2.</strong> Permutation importance measured as change in Average Precision. Both feature contributions are near zero or negative in this held-out sample; the two inputs provide little evidence of useful incremental ranking signal here.</figcaption></figure>
+<figure><img src="../work/outputs/capstone_staleness_proxy_rate.png" alt="Observed decline proxy rate by staleness band in the eligible cohort." loading="lazy"><figcaption><strong>Figure 3.</strong> Descriptive decline-proxy rate by staleness band. This is an observational association, not an estimate of the effect of updating content.</figcaption></figure>
+<h3>What the result means</h3>
+<p>The evidence supports a modest operational prototype, not a claim that machine learning improved the ranking. A simpler score remains competitive and easier to explain. The next research step should be to obtain a reliable forward outcome and test whether either approach adds value under time-forward, client-aware validation.</p>
+</section>
+
+<section id="limits"><div class="kicker">05 / Claim boundaries</div><h2>Limitations & honest framing</h2>
+<ul>
+<li><strong>Retrospective label:</strong> “down” is a snapshot trend proxy, not a future decline label.</li>
+<li><strong>No causal design:</strong> there is no randomized refresh experiment or credible matched untreated counterfactual; the study cannot say refreshing causes recovery.</li>
+<li><strong>Small client holdout:</strong> four test clients limit confidence in transfer to a broad client population.</li>
+<li><strong>Static snapshot:</strong> no verified per-row calendar dates and no time-forward validation.</li>
+<li><strong>Two-feature scope:</strong> the model omits intent, page quality, competition, technical issues, seasonality, cannibalization, conversion value, and business priorities.</li>
+<li><strong>High base rate:</strong> 76.16% of the test set is positive; ranking metrics must be read alongside this prevalence.</li>
+<li><strong>Weak incremental signal:</strong> the model ties or barely edges the baseline on selected precision metrics and has slightly lower AP; permutation importance is near zero/negative.</li>
+<li><strong>Not production-ready:</strong> no live integrations, automatic edits, publishing, deletion, redirects, or autonomous decisions are included.</li>
+</ul>
+<p>Accordingly, the paper uses terms such as <em>observed</em>, <em>measured</em>, <em>associated</em>, and <em>decision-support</em>. It does not claim to predict a search engine algorithm, forecast future decline, or prove refresh impact.</p>
+</section>
+
+<section id="recommendations"><div class="kicker">06 / Operational use</div><h2>Ranked recommendations</h2>
+<p>The ML-10 action playbook creates a transparent review queue using the rule score, with reason codes and content-archetype-specific checks. Its diagnostic results reinforce the need for caution: the eligible queue has a 57.3% decline-proxy rate, while the top 20 by rule score have a 45.0% rate versus a 54.2% overall rate. The current ranking therefore does not show positive predictive lift. Use the following as a triage workflow, not a predictive ranking claim.</p>
+<figure><img src="../work/figures/w07_priority_score_distribution.svg" alt="Distribution of the transparent content review priority score." loading="lazy"><figcaption><strong>Figure 4.</strong> Distribution of the transparent review-priority heuristic across eligible items.</figcaption></figure>
+<figure><img src="../work/figures/w07_staleness_decline_comparison.svg" alt="Comparison of decline proxy rates for content less than 90 days stale and at least 90 days stale." loading="lazy"><figcaption><strong>Figure 5.</strong> Descriptive comparison: the 90+ day group has a higher observed decline-proxy rate (60.8%) than the under-90-day group (51.2%); this does not establish that age causes decline.</figcaption></figure>
+<div class="rank"><div class="rankno">01</div><div><h3>Deep freshness audit — 180+ days stale with positive demand</h3><p>Start with older items that still show estimated search demand. Check factual freshness, current intent, examples, dated claims, internal links, and whether this is still the correct page to serve the topic. Reason codes: <code>STALE_180D_PLUS</code>, <code>SEARCH_DEMAND_PRESENT</code>.</p></div></div>
+<div class="rank"><div class="rankno">02</div><div><h3>Standard review — 90–179 days stale with positive demand</h3><p>Perform a lightweight desk check before committing editorial time. Confirm the estimated demand is relevant to the page and inspect actual page-level impressions/clicks. Reason codes: <code>STALE_90D_PLUS</code>, <code>SEARCH_DEMAND_PRESENT</code>.</p></div></div>
+<div class="rank"><div class="rankno">03</div><div><h3>Validate high-demand candidates before prioritizing effort</h3><p>For estimated search volume ≥1,000, verify intent and page/query fit; higher estimated demand is not guaranteed traffic or business value. Reason code: <code>HIGH_DEMAND_1000_PLUS</code>.</p></div></div>
+<div class="rank"><div class="rankno">04</div><div><h3>Investigate low-exposure items before rewriting</h3><p>When 90-day impressions are below 100, confirm measurement coverage and relevance first. Do not mistake estimated keyword demand for actual page exposure. Reason code: <code>LOW_OBSERVED_EXPOSURE</code>.</p></div></div>
+<h3>Archetype-specific review route</h3>
+<ul><li><strong>Keyword article:</strong> verify intent, facts, examples, headings, and internal links.</li><li><strong>Comparison article:</strong> verify products, criteria, prices, and dated claims; require subject-matter review.</li><li><strong>Feedly / curated article:</strong> verify source freshness, attribution, and whether the page still adds value; monitor or consolidate only after human review.</li></ul>
+<div class="warning"><strong>Mandatory human review:</strong> every candidate requires a person to approve any change. Never auto-publish, rewrite, delete, redirect, canonicalize, merge, or make legal/compliance decisions from this score. If context is missing or conflicting, stop and escalate.</div>
+<h3>Monitoring triggers</h3>
+<ul><li>Refresh the source if snapshot age exceeds 30 days.</li><li>Stop and investigate if required fields disappear or search-volume missingness shifts by more than 10 percentage points.</li><li>Audit coverage if eligible queue size changes by more than 25%.</li><li>Review ranking drift if top-50 overlap across comparable runs falls below 70%.</li><li>Repeat grouped validation when client mix or label/feature definitions change.</li></ul>
+</section>
+
+<section id="repro"><div class="kicker">07 / Audit trail</div><h2>Reproducibility</h2>
+<p>The complete notebooks, dataset-use rules, and metrics artifacts are committed in the public repository. The capstone notebook reconstructs the cohort, split, baseline, model, leakage assertions, metrics, charts, and anonymized Top-10 output.</p>
+<table><thead><tr><th>Artifact</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/ikram032/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb">Capstone notebook</a></td><td>End-to-end paper analysis and generated artifacts.</td></tr>
+<tr><td><a href="https://github.com/ikram032/flyrank-ml-internship/blob/main/work/notebooks/w04_baseline_score.ipynb">Week 4 baseline</a></td><td>Transparent review-priority score.</td></tr>
+<tr><td><a href="https://github.com/ikram032/flyrank-ml-internship/blob/main/work/notebooks/w05_model.ipynb">Week 5 model</a></td><td>Logistic Regression and same-test-set comparison.</td></tr>
+<tr><td><a href="https://github.com/ikram032/flyrank-ml-internship/blob/main/work/notebooks/w06_validation_audit.ipynb">Week 6 validation audit</a></td><td>Grouped validation and leakage checks.</td></tr>
+<tr><td><a href="https://github.com/ikram032/flyrank-ml-internship/blob/main/work/notebooks/w07_action_playbook.ipynb">Week 7 action playbook</a></td><td>Ranked review workflow, reason codes, governance, and monitoring.</td></tr>
+<tr><td><a href="https://github.com/ikram032/flyrank-ml-internship/blob/main/work/outputs/capstone_metrics.json">Capstone metrics JSON</a></td><td>Exact metrics reported in this paper.</td></tr>
+<tr><td><a href="https://github.com/ikram032/flyrank-ml-internship/blob/main/work/metrics/w07_action_playbook_metrics.json">Playbook metrics JSON</a></td><td>Queue and descriptive diagnostic results.</td></tr>
+<tr><td><a href="https://github.com/ikram032/flyrank-ml-internship">Full GitHub repository</a></td><td>Source, data-use rules, notebooks, figures, and environment requirements.</td></tr>
+</tbody></table>
+<p><strong>Re-run:</strong> clone the repository, install the dependencies listed in <a href="https://github.com/ikram032/flyrank-ml-internship/blob/main/requirements.txt">requirements.txt</a>, then open <code>work/notebooks/capstone.ipynb</code> in Jupyter or Colab and run all cells from top to bottom. Use the anonymized repository snapshot only. Fixed random seed: 42; test fraction: 0.20; grouping key: <code>client_id</code>.</p>
+<p class="small">Notebook and output versions should be kept in sync: the values in this paper are copied from the committed <code>work/outputs/capstone_metrics.json</code> and <code>work/metrics/w07_action_playbook_metrics.json</code>.</p>
+</section>
+
+<section id="design"><div class="kicker">Reading experience</div><h2>Research page design basis</h2>
+<p>The page uses a journal-style reading column, a visible section index, short paragraphs, semantic headings, responsive tables, and figure captions that state the takeaway. The layout is deliberately restrained so the evidence and caveats remain more prominent than decoration. These choices follow research on website readability/navigation and scientific figure communication.</p>
+<ul>
+<li>Garett et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4974011/">A Literature Review: Website Design and User Engagement</a> — organization, navigation, readability, and simplicity.</li>
+<li>Midway, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7733875/">Principles of Effective Data Visualization</a> — message-first scientific visuals and figure clarity.</li>
+<li>Fischer et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7774853/">Ten simple rules for typographically appealing scientific texts</a> — readable scientific typography and self-contained figure captions.</li>
+<li>Cuddihy & Spyridakis, <a href="https://www.sciencedirect.com/science/article/pii/S0747563212000684">The effect of visual design and placement of intra-article navigation schemes</a> — clear in-page navigation for long articles.</li>
+</ul>
+</section>
+
+<section id="acknowledgments"><div class="kicker">08 / Data credit</div><h2>Acknowledgments & data credit</h2>
+<p>Built on the <a href="https://flyrank.ai" target="_blank" rel="noopener noreferrer">FlyRank ML Internship dataset</a>.</p>
+<p class="small">The author thanks the FlyRank internship program for providing the anonymized starter data and project framework. All interpretations, model choices, and limitations stated here are the author's responsibility.</p>
+</section>
+<footer><strong>Md. Ikram Hossain</strong> · Machine Learning / AI Engineering · <a href="https://github.com/ikram032/flyrank-ml-internship">Source repository</a><br><span class="small">Public-safe research artifact · Last updated 14 December 2026</span></footer>
+</main></div>
+</body></html>
